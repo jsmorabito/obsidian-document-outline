@@ -51,8 +51,10 @@ class OutlineComponent {
 		this.lineEls = [];
 		this.activeIndex = -1;
 
-		this.containerEl.toggleClass('is-empty', headings.length === 0);
-		if (headings.length === 0) return;
+		// An outline of a single heading has nothing to navigate between.
+		const hidden = headings.length < 2;
+		this.containerEl.toggleClass('is-empty', hidden);
+		if (hidden) return;
 
 		const minLevel = Math.min(...headings.map((h) => h.level));
 		headings.forEach((heading, i) => {
